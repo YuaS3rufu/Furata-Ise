@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鬼殺隊 | Futara Ise | Moth Breathing</title>
+    <style>
+        /* ====== GLOBAL STYLES ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --purple-dark: #4a2c6d;
+            --purple-mid: #6b4a9e;
+            --purple-light: #8a6bc9;
+            --purple-accent: #a182ff;
+            --white-pure: #ffffff;
+            --white-soft: #f8f5ff;
+            --grey-text: #d4c9e6;
+            --grey-border: #5a4a7a;
+            --black-text: #2a1a3a;
+            --shadow-purple: 0 8px 24px rgba(107, 74, 158, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--purple-dark) 0%, #2d1a4a 100%);
+            color: var(--white-pure);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ====== HEADER & NAVIGATION ====== */
+        header {
+            background: rgba(74, 44, 109, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--purple-accent);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-purple);
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--purple-accent);
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px rgba(161, 130, 255, 0.5);
+        }
+
+        .logo span {
+            color: var(--white-pure);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--white-pure);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover {
+            background: rgba(161, 130, 255, 0.2);
+            color: var(--purple-accent);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--purple-accent);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 80%;
+        }
+
+        /* ====== HERO SECTION ====== */
+        .hero {
+            background: linear-gradient(rgba(42, 26, 58, 0.85), rgba(29, 17, 39, 0.9)),
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%234a2c6d"/><path d="M20,20 Q40,5 60,20 T100,20 L100,80 Q80,95 60,80 T20,80 Z" fill="none" stroke="%236b4a9e" stroke-width="0.5" opacity="0.3"/></svg>');
+            background-size: cover;
+            background-position: center;
+            padding: 6rem 10%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 40%, rgba(161, 130, 255, 0.15) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .character-name {
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--white-pure), var(--purple-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 5px;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .character-jp {
+            font-size: 2rem;
+            color: var(--purple-accent);
+            margin-bottom: 2rem;
+            letter-spacing: 8px;
+        }
+
+        .character-title {
+            font-size: 1.5rem;
+            color: var(--grey-text);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--purple-accent);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--grey-text);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* ====== MAIN CONTENT ====== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .section {
+            background: rgba(58, 38, 89, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--grey-border);
+            border-radius: 15px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow-purple);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--purple-light), var(--purple-accent));
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--purple-accent);
+            margin-bottom: 2rem;
+            padding-left: 1.5rem;
+            border-left: 3px solid var(--purple-accent);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--purple-accent);
+            border-radius: 3px;
+        }
+
+        /* ====== TWO-COLUMN LAYOUT ====== */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        /* ====== APPEARANCE SECTION ====== */
+        .appearance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .appearance-card {
+            background: rgba(48, 30, 76, 0.6);
+            border: 1px solid var(--grey-border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .appearance-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--purple-accent);
+            box-shadow: 0 8px 20px rgba(107, 74, 158, 0.4);
+        }
+
+        .appearance-card h4 {
+            color: var(--purple-accent);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .appearance-card p {
+            color: var(--grey-text);
+            font-size: 0.95rem;
+        }
+
+        /* ====== PERSONALITY SECTION ====== */
+        .personality-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .trait-card {
+            background: rgba(48, 30, 76, 0.6);
+            border-left: 4px solid var(--purple-accent);
+            padding: 1.5rem;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .trait-card.weakness {
+            border-left-color: #ff6b6b;
+        }
+
+        .trait-card.strength {
+            border-left-color: #4ade80;
+        }
+
+        .trait-card h4 {
+            color: var(--purple-accent);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .trait-card ul {
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .trait-card li {
+            color: var(--grey-text);
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+
+        .trait-card li::before {
+            content: '•';
+            color: var(--purple-accent);
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        /* ====== COMBAT SECTION ====== */
+        .breathing-intro {
+            background: rgba(35, 22, 52, 0.8);
+            border: 2px solid var(--purple-accent);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .breathing-intro::before {
+            content: '「';
+            position: absolute;
+            top: -20px;
+            left: -15px;
+            font-size: 8rem;
+            color: rgba(161, 130, 255, 0.1);
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .breathing-intro p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--grey-text);
+            font-style: italic;
+        }
+
+        .forms-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .form-card {
+            background: rgba(48, 30, 76, 0.7);
+            border: 1px solid var(--grey-border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--purple-dark), var(--purple-accent), var(--purple-dark));
+        }
+
+        .form-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--purple-accent);
+            box-shadow: 0 10px 30px rgba(107, 74, 158, 0.5);
+        }
+
+        .form-number {
+            display: inline-block;
+            background: var(--purple-accent);
+            color: var(--white-pure);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .form-name {
+            font-size: 1.4rem;
+            color: var(--white-pure);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-jp {
+            font-size: 1.1rem;
+            color: var(--purple-accent);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .form-desc {
+            color: var(--grey-text);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .form-symbol {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed var(--grey-border);
+            font-size: 0.9rem;
+            color: var(--purple-light);
+            font-style: italic;
+        }
+
+        /* ====== BACKGROUND SECTION ====== */
+        .backstory {
+            line-height: 1.9;
+            color: var(--grey-text);
+            font-size: 1.05rem;
+        }
+
+        .backstory p {
+            margin-bottom: 1.5rem;
+        }
+
+        .backstory span.highlight {
+            color: var(--purple-accent);
+            font-weight: 600;
+        }
+
+        .trivia-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .trivia-item {
+            background: rgba(42, 26, 68, 0.5);
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--purple-accent);
+        }
+
+        .trivia-item h4 {
+            color: var(--purple-accent);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .trivia-item p {
+            color: var(--grey-text);
+            font-size: 0.9rem;
+        }
+
+        /* ====== FOOTER ====== */
+        footer {
+            background: rgba(35, 22, 52, 0.95);
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 2px solid var(--purple-accent);
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quote {
+            font-size: 1.3rem;
+            color: var(--white-pure);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-style: italic;
+            position: relative;
+            padding: 0 2rem;
+        }
+
+        .quote::before,
+        .quote::after {
+            content: '"';
+            position: absolute;
+            font-size: 3rem;
+            color: rgba(161, 130, 255, 0.2);
+            font-family: serif;
+        }
+
+        .quote::before {
+            top: -20px;
+            left: 0;
+        }
+
+        .quote::after {
+            bottom: -40px;
+            right: 0;
+            transform: rotate(180deg);
+        }
+
+        .signature {
+            color: var(--purple-accent);
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-top: 1rem;
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            color: var(--grey-text);
+            font-size: 0.9rem;
+        }
+
+        /* ====== DECORATIVE ELEMENTS ====== */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--purple-accent), transparent);
+            margin: 2rem 0;
+        }
+
+        .moth-decoration {
+            position: absolute;
+            opacity: 0.05;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .moth-1 {
+            top: 10%;
+            right: 10%;
+            font-size: 8rem;
+            transform: rotate(30deg);
+        }
+
+        .moth-2 {
+            bottom: 15%;
+            left: 5%;
+            font-size: 6rem;
+            transform: rotate(-15deg);
+        }
+
+        /* ====== RESPONSIVE DESIGN ====== */
+        @media (max-width: 968px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .character-name {
+                font-size: 3.5rem;
+            }
+
+            .character-jp {
+                font-size: 1.5rem;
+            }
+
+            .stats-bar {
+                gap: 1.5rem;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            header {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 1.5rem 5%;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.8rem;
+            }
+
+            .hero {
+                padding: 4rem 5%;
+            }
+
+            .character-name {
+                font-size: 2.5rem;
+            }
+
+            .character-jp {
+                font-size: 1.2rem;
+            }
+
+            .container {
+                padding: 2rem 5%;
+            }
+
+            .forms-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ====== ANIMATIONS ====== */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.3; }
+        }
+
+        .moth-decoration {
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .stat-item {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .stat-item:nth-child(2) { animation-delay: -1.5s; }
+        .stat-item:nth-child(3) { animation-delay: -3s; }
+        .stat-item:nth-child(4) { animation-delay: -4.5s; }
+
+    </style>
+</head>
+<body>
+    <!-- ====== DECORATIVE MOTHS ====== -->
+    <div class="moth-decoration moth-1">🦋</div>
+    <div class="moth-decoration moth-2">🦋</div>
+
+    <!-- ====== HEADER ====== -->
+    <header>
+        <div class="logo">鬼<span>殺</span>隊</div>
+        <nav>
+            <ul>
+                <li><a href="#appearance">Appearance</a></li>
+                <li><a href="#personality">Personality</a></li>
+                <li><a href="#background">Background</a></li>
+                <li><a href="#combat">Combat</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ====== HERO SECTION ====== -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="character-name">FUTARA ISE</h1>
+            <div class="character-jp">双 伊 勢</div>
+            <div class="character-title">Tsuchinoe Rank | Moth Breathing Practitioner</div>
+            
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-value">17</div>
+                    <div class="stat-label">Age</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">152cm</div>
+                    <div class="stat-label">Height</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">43kg</div>
+                    <div class="stat-label">Weight</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">Tsuchinoe</div>
+                    <div class="stat-label">Rank</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== MAIN CONTENT ====== -->
+    <div class="container">
+        <!-- ====== APPEARANCE SECTION ====== -->
+        <section id="appearance" class="section">
+            <h2 class="section-title">Physical Appearance</h2>
+            <div class="two-column">
+                <div>
+                    <p style="color: var(--grey-text); line-height: 1.8;">
+                        Futara stands at a petite 152cm with a slender, almost fragile frame that belies her lethal precision. Her most striking feature is her <span style="color: var(--purple-accent);">ash blonde hair</span> that fades into bone-white tips—a physical manifestation of the trauma that claimed her family. Her eyes are an unsettling <span style="color: var(--purple-accent);">milky white with grey undertones</span>, capable of reading micro-expressions and combat openings with unnerving accuracy. A delicate <span style="color: var(--purple-accent);">moth tattoo</span> rests on her left shoulder, its wings unfurled as if ready for flight.
+                    </p>
+                </div>
+                <div>
+                    <p style="color: var(--grey-text); line-height: 1.8;">
+                        Her uniform is a fusion of cultures: the standard Demon Slayer haori worn over a shortened hakama-style skirt, allowing for the fluid footwork her style demands. Off-duty, she favors French-inspired fashion—frilly blouses, long pale skirts, and wide-brimmed hats that shield her from sunlight. The <span style="color: var(--purple-accent);">two scars on her left hand</span> and the <span style="color: var(--purple-accent);">jagged mark on her left leg</span> are self-inflicted reminders of failures she refuses to repeat. She carries the faint scent of jasmine wherever she goes—a remnant of her mother's garden.
+                    </p>
+                </div>
+            </div>
+
+            <div class="appearance-grid">
+                <div class="appearance-card">
+                    <h4>👁️ Eye Color</h4>
+                    <p>Milky white with grey undertones</p>
+                </div>
+                <div class="appearance-card">
+                    <h4>💇 Hair Color</h4>
+                    <p>Ash blonde with bone-white tips</p>
+                </div>
+                <div class="appearance-card">
+                    <h4>⚖️ Body Type</h4>
+                    <p>Slim fit, lightweight frame</p>
+                </div>
+                <div class="appearance-card">
+                    <h4>🌸 Scent</h4>
+                    <p>Jasmine and steel</p>
+                </div>
+                <div class="appearance-card">
+                    <h4>🦋 Tattoo</h4>
+                    <p>Moth on left shoulder</p>
+                </div>
+                <div class="appearance-card">
+                    <h4>⚔️ Blade Color</h4>
+                    <p>Deep purple with silver edge</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== PERSONALITY SECTION ====== -->
+        <section id="personality" class="section">
+            <h2 class="section-title">Character & Psyche</h2>
+            <div class="two-column">
+                <div>
+                    <p style="color: var(--grey-text); line-height: 1.8; margin-bottom: 2rem;">
+                        Futara is a study in contradictions: cold yet compassionate, detached yet deeply empathetic. She speaks rarely, preferring silence to empty words, and moves through the world with the economy of motion that defines her fighting style. To her comrades, she appears aloof and unapproachable—but this is a carefully constructed barrier. She believes attachment dulls the blade, and so she keeps everyone at a distance, even as she mourns every demon she slays.
+                    </p>
+                    <p style="color: var(--grey-text); line-height: 1.8;">
+                        Her moral compass is guided not by Corps doctrine, but by <span style="color: var(--purple-accent);">mono no aware</span>—the gentle sadness of fleeting beauty. She sees demons not as monsters to be eradicated, but as tragedies to be witnessed and released from their suffering. This philosophy has led her to commit heretical acts: secretly euthanizing newly-turned humans before they fully transform, sparing demons who show remorse, and treating each kill as a solemn ritual rather than a victory.
+                    </p>
+                </div>
+                <div class="personality-grid">
+                    <div class="trait-card strength">
+                        <h4>✨ Mental Strengths</h4>
+                        <ul>
+                            <li>Preternatural patience and observation</li>
+                            <li>Emotional detachment as tactical armor</li>
+                            <li>Pattern recognition in combat</li>
+                            <li>Unwavering philosophical conviction</li>
+                            <li>Minimalist efficiency in all actions</li>
+                        </ul>
+                    </div>
+                    <div class="trait-card weakness">
+                        <h4>⚠️ Mental Weaknesses</h4>
+                        <ul>
+                            <li>Self-annihilating empathy</li>
+                            <li>Contempt for "wasted motion" in others</li>
+                            <li>Attraction to self-destruction</li>
+                            <li>Isolation as self-preservation</li>
+                            <li>Obsessive guilt over past failures</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="two-column" style="margin-top: 2rem;">
+                <div>
+                    <h3 style="color: var(--purple-accent); margin-bottom: 1rem;">🎯 Hobbies & Interests</h3>
+                    <ul style="color: var(--grey-text); line-height: 1.8; padding-left: 2rem;">
+                        <li>Collecting and pressing dead moths in poetry books</li>
+                        <li>Brewing jasmine tea with ritualistic precision</li>
+                        <li>Sketching architectural ruins at dawn</li>
+                        <li>Studying French poetry (Baudelaire, Verlaine)</li>
+                        <li>Practicing calligraphy with wisteria-infused ink</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="color: var(--purple-accent); margin-bottom: 1rem;">👻 Fears & Phobias</h3>
+                    <ul style="color: var(--grey-text); line-height: 1.8; padding-left: 2rem;">
+                        <li>Being forgotten after death</li>
+                        <li>Losing her precision to rage</li>
+                        <li>Silk fabric (triggers burial memory)</li>
+                        <li>Silence (reminds her of that night)</li>
+                        <li>Becoming what she hunts</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(42, 26, 68, 0.5); border-radius: 10px; border-left: 4px solid var(--purple-accent);">
+                <h4 style="color: var(--purple-accent); margin-bottom: 0.8rem;">⚖️ Moral Alignment</h4>
+                <p style="color: var(--grey-text);">
+                    <strong>Neutral Good</strong> — She kills to end suffering, not to "protect humanity." Her loyalty lies with mercy, not with the Corps. She believes some demons deserve compassion, and she's willing to break rules to provide it—even at the cost of her own standing.
+                </p>
+            </div>
+        </section>
+
+        <!-- ====== BACKGROUND SECTION ====== -->
+        <section id="background" class="section">
+            <h2 class="section-title">History & Origins</h2>
+            <div class="two-column">
+                <div>
+                    <p class="backstory">
+                        Born to a <span class="highlight">French fencing master</span> and a <span class="highlight">Japanese botanist</span> in Tokyo's foreign settlement, Futara's childhood was a delicate balance of two worlds. Mornings were spent in <span class="highlight">épée lessons</span> with her father, afternoons studying <span class="highlight">ikebana and botany</span> with her mother. Her mother's specialty was <span class="highlight">yamamayu</span> (mountain moths)—creatures that navigate by moonlight but die drawn to artificial flame. "They choose beauty over survival," her mother would say. "There is honor in that."
+                    </p>
+                    <p class="backstory">
+                        At age twelve, demons slaughtered her family. Futara survived only because she hid inside her mother's <span class="highlight">silk-lined moth specimen cabinet</span>, listening to silk tear and bones snap just inches away. When dawn came, she emerged to find her parents' bodies arranged almost reverently around the shattered cabinet—as if the demon had known she was inside and chosen to spare her. This mercy haunted her more than the violence.
+                    </p>
+                </div>
+                <div>
+                    <p class="backstory">
+                        She joined the Demon Slayer Corps not for vengeance, but for <span class="highlight">understanding</span>. Why do beautiful things rush toward their own destruction? Why did the demon spare her? Her hybrid rapier-katana was forged by a disgraced French-Japanese bladesmith who understood her need for a weapon that "kills like a whisper." The <span class="highlight">scars on her left hand</span> came from testing poisons on herself; the <span class="highlight">leg scar</span>, from her first demon kill—a child-turned-demon who wept as she impaled it.
+                    </p>
+                    <p class="backstory">
+                        She chose <span class="highlight">Moth Breathing</span> after watching a moth burn itself against a lantern the night of her Final Selection: "It knew the flame would kill it. And yet—it flew. That is the only honesty left in this world." The bone-white tips of her hair appeared overnight after her family's death—a physical manifestation of her grief.
+                    </p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <h3 style="color: var(--purple-accent); margin: 2rem 0 1.5rem; text-align: center;">━━━━━━━━━━━━━━━━━━━━━━━━</h3>
+            <h3 style="color: var(--purple-accent); margin-bottom: 1.5rem; text-align: center;">Extra Trivia</h3>
+
+            <div class="trivia-grid">
+                <div class="trivia-item">
+                    <h4>🎨 Artistic Soul</h4>
+                    <p>Never eats meat. Says flesh "remembers its life too loudly."</p>
+                </div>
+                <div class="trivia-item">
+                    <h4>🦋 Tattoo Mystery</h4>
+                    <p>Her moth tattoo is unfinished—she'll complete it only on the day she dies.</p>
+                </div>
+                <div class="trivia-item">
+                    <h4>🧪 Poison Philosophy</h4>
+                    <p>Refuses to rely on strength. Calls poison "the moth's final gift to the flame."</p>
+                </div>
+                <div class="trivia-item">
+                    <h4>🎭 Voice Claim</h4>
+                    <p>Speaks with Re-I's cadence from Ergo Proxy—measured, melancholic, precise.</p>
+                </div>
+                <div class="trivia-item">
+                    <h4>📖 Literary Influence</h4>
+                    <p>Carries Baudelaire's "Les Fleurs du Mal" in her pack at all times.</p>
+                </div>
+                <div class="trivia-item">
+                    <h4>🕯️ Ritualistic</h4>
+                    <p>After each kill, she plucks a scale from her tattoo and presses it into the demon's palm.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== COMBAT SECTION ====== -->
+        <section id="combat" class="section">
+            <h2 class="section-title">Moth Breathing</h2>
+            
+            <div class="breathing-intro">
+                <p>
+                    A breathing style practiced exclusively by Futara Ise. Unlike other insect-adjacent styles, Moth Breathing rejects deception in favor of <span style="color: var(--purple-accent);">radical honesty</span>: the practitioner moves with the self-immolating grace of a moth drawn to flame, treating combat not as conquest but as a shared elegy. Each form is a minimal-path technique where wasted motion is considered impolite—to the opponent, to the blade, and to the fleeting beauty of life itself.
+                </p>
+            </div>
+
+            <h3 style="color: var(--purple-accent); margin-bottom: 1.5rem; text-align: center; font-size: 1.5rem;">
+                The Eight Forms of Moth Breathing (Gagaku no Kokyū)
+            </h3>
+
+            <div class="forms-container">
+                <!-- Form 1 -->
+                <div class="form-card">
+                    <div class="form-number">I</div>
+                    <div class="form-name">L'Adieu Silencieux</div>
+                    <div class="form-jp">壱ノ型・静寂ノ別離</div>
+                    <div class="form-desc">
+                        A single, uninterrupted lunge delivered from en garde stance. The blade travels the absolute minimal distance between heartbeats—tip leading, wrist supinated, body coiling like a spring released. Upon penetration, Futara whispers "Je te libère" ("I free you") as wisteria poison floods the wound.
+                    </div>
+                    <div class="form-symbol">Symbolism: The moth's first contact with flame—inevitable, graceful, final.</div>
+                </div>
+
+                <!-- Form 2 -->
+                <div class="form-card">
+                    <div class="form-number">II</div>
+                    <div class="form-name">Le Piège de Lumière</div>
+                    <div class="form-jp">弐ノ型・光ノ罠</div>
+                    <div class="form-desc">
+                        A counter-parry-riposte sequence blending French coupé with Japanese tsubazeriai. Futara initiates a false seconde parry, deliberately leaving her flank exposed. As the demon commits, she rotates into sixte opposition, using the demon's momentum to guide its claws past her ribs while driving her rapier upward along the forearm tendons.
+                    </div>
+                    <div class="form-symbol">Symbolism: The moth does not flee the swatter—it lets the swatter's arc carry it into safety.</div>
+                </div>
+
+                <!-- Form 3 -->
+                <div class="form-card">
+                    <div class="form-number">III</div>
+                    <div class="form-name">Danse de la Flamme</div>
+                    <div class="form-jp">参ノ型・炎ノ舞</div>
+                    <div class="form-desc">
+                        Circular footwork mimicking a moth's death spiral toward light. Futara orbits the demon in tightening ellipses, each rotation shortening the distance by precisely 7cm—the length of a dying breath. Her blade remains sheathed until the final revolution, when she draws and strikes in one motion: a horizontal slash aimed at the neck.
+                    </div>
+                    <div class="form-symbol">Symbolism: The hypnotic pull of destruction. The tighter the spiral, the more beautiful—and fatal—the collision.</div>
+                </div>
+
+                <!-- Form 4 -->
+                <div class="form-card">
+                    <div class="form-number">IV</div>
+                    <div class="form-name">Papillon de Nuit Brisé</div>
+                    <div class="form-jp">肆ノ型・壊レタ夜蝶</div>
+                    <div class="form-desc">
+                        A low-line flèche counter-attack executed from a compromised position. When forced off-balance, Futara drops into a crouch-spring and explodes upward in a forward diagonal thrust (30° angle), driving her rapier toward the demon's subclavian artery. Her left hand braces against the demon's limb to stabilize trajectory.
+                    </div>
+                    <div class="form-symbol">Symbolism: The moth with crushed wings does not fly upward—it launches forward into the predator's throat.</div>
+                </div>
+
+                <!-- Form 5 -->
+                <div class="form-card">
+                    <div class="form-number">V</div>
+                    <div class="form-name">Poussière d'Ailes</div>
+                    <div class="form-jp">伍ノ型・翅ノ塵</div>
+                    <div class="form-desc">
+                        A defensive whirl where Futara spins with blade extended horizontally at waist height, creating a shimmering disc of steel. The motion sheds microscopic scales from her rapier's edge (treated with crushed moth-wing powder), creating a blinding cloud that disrupts a demon's vision. While they flinch, she pivots to their blind side.
+                    </div>
+                    <div class="form-symbol">Symbolism: Real moths shed wing scales to escape spiderwebs. This form turns fragility into defense.</div>
+                </div>
+
+                <!-- Form 6 -->
+                <div class="form-card">
+                    <div class="form-number">VI</div>
+                    <div class="form-name">L'Étreinte du Crépuscule</div>
+                    <div class="form-jp">陸ノ型・黄昏ノ抱擁</div>
+                    <div class="form-desc">
+                        A close-quarters bind-and-thrust technique derived from la prise de fer and taijutsu grappling. Futara closes distance using a passata sotto (ducking beneath a strike while thrusting upward). As she rises inside its reach, she traps the demon's lead arm against its own torso using her left forearm—a kote-gaeshi adapted for non-human anatomy—then drives her blade through the floating ribs into the liver.
+                    </div>
+                    <div class="form-symbol">Symbolism: To hold a demon is to feel its pulse—to remember it was once warm-blooded.</div>
+                </div>
+
+                <!-- Form 7 -->
+                <div class="form-card">
+                    <div class="form-number">VII</div>
+                    <div class="form-name">Ombre Portée</div>
+                    <div class="form-jp">漆ノ型・落ツ影</div>
+                    <div class="form-desc">
+                        A feint-disengage sequence exploiting peripheral vision limitations. Futara positions herself so her shadow falls across the demon's primary field of view. She initiates a false attack: a sharp beat against the demon's weapon combined with a shoulder twitch mimicking a lunge. The demon's eyes flick toward the threat—creating a 200ms blind spot where her shadow lies. In that window, she executes a disengage thrust into the throat.
+                    </div>
+                    <div class="form-symbol">Symbolism: The moth leaves no shadow when burned—but while alive, its shadow is the only truth the flame cannot consume.</div>
+                </div>
+
+                <!-- Form 8 -->
+                <div class="form-card">
+                    <div class="form-number">VIII</div>
+                    <div class="form-name">Mono no Aware</div>
+                    <div class="form-jp">捌ノ型・物ノ哀レ</div>
+                    <div class="form-desc">
+                        The ultimate expression of Moth Breathing—and Futara's self-destructive masterpiece. She stands perfectly still as the demon charges, blade lowered, eyes closed. At the final millisecond, she sidesteps without moving her feet—a shift of weight so minimal it seems the demon chose to impale itself upon her outstretched rapier. She catches the falling body, bows deeply, and lowers it to the earth as it dissolves.
+                    </div>
+                    <div class="form-symbol">Symbolism: The moth does not rage against the flame—it accepts its nature. This form cannot be taught; it manifests only when the practitioner fully embraces their own mortality.</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ====== FOOTER ====== -->
+    <footer>
+        <div class="footer-content">
+            <div class="quote">
+                You ask why I bow to demons?<br>
+                I do not bow to monsters.<br>
+                I bow to the human who once reached for light—<br>
+                and flew too close.
+            </div>
+            <div class="signature">— Futara Ise</div>
+            <div class="copyright">
+                © 2026 Demon Slayer Character Profile | Created with Purple & White Aesthetics
+            </div>
+        </div>
+    </footer>
+
+    <!-- ====== SMOOTH SCROLLING ====== -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
